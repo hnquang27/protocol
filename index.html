@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sổ tay Protocol Thủ Thuật Lâm Sàng</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {},
+            },
+        }
+    </script>
+    <style>
+        /* Custom styles for tab transitions */
+        .tabcontent {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-btn {
+            transition: all 0.2s ease;
+        }
+        .tab-btn.active {
+            background-color: #0ea5e9; /* Tailwind sky-500 */
+            color: white;
+            border-color: #0ea5e9;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        /* Dark mode active tab style overrides */
+        html.dark .tab-btn.active {
+            background-color: #0284c7; /* Tailwind sky-600 */
+            border-color: #0284c7;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen transition-colors duration-200 dark:bg-slate-900 dark:text-slate-200">
+
+    <div class="max-w-5xl mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="mb-8 flex items-center justify-between bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 transition-colors duration-200">
+            <h1 class="text-3xl font-bold text-slate-900 dark:text-white">
+                PROTOCOL
+            </h1>
+            
+            <!-- Dark Mode Toggle Button -->
+            <button onclick="toggleDarkMode()" class="p-2.5 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 transition-colors focus:outline-none" aria-label="Toggle Dark Mode">
+                <!-- Moon icon for light mode (shows default, hidden in dark) -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-slate-700 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                </svg>
+                <!-- Sun icon for dark mode (hidden default, shows in dark) -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-yellow-400 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+            </button>
+        </header>
+
+        <!-- Tabs Navigation -->
+        <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-700 pb-4">
+            <button class="tab-btn active px-5 py-2.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none flex items-center gap-2 text-sm sm:text-base" onclick="openTab(event, 'phoi')">
+                CHỌC DỊCH MÀNG PHỔI
+            </button>
+            <button class="tab-btn px-5 py-2.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none flex items-center gap-2 text-sm sm:text-base" onclick="openTab(event, 'bung')">
+                CHỌC DỊCH MÀNG BỤNG
+            </button>
+            <button class="tab-btn px-5 py-2.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none flex items-center gap-2 text-sm sm:text-base" onclick="openTab(event, 'cvc')">
+                ĐẶT CVC
+            </button>
+            <button class="tab-btn px-5 py-2.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none flex items-center gap-2 text-sm sm:text-base" onclick="openTab(event, 'tim')">
+                CHỌC DỊCH MÀNG TIM
+            </button>
+        </div>
+
+        <!-- Tab Content 1: Màng Phổi -->
+        <div id="phoi" class="tabcontent" style="display: block;">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden transition-colors duration-200">
+                <div class="bg-slate-50 dark:bg-slate-700/50 border-b border-slate-100 dark:border-slate-700 p-6 flex justify-between items-center">
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">
+                        Quy trình
+                    </h2>
+                    <button onclick="copyContent('text-phoi', this)" class="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-600 dark:hover:bg-slate-700 transition-colors focus:outline-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                        <span>Copy</span>
+                    </button>
+                </div>
+                <div class="p-6 sm:p-8">
+                    <ul id="text-phoi" class="space-y-4 mb-8">
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Bệnh nhân nằm ngửa hoặc ngồi tựa tay vào ghế.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Sát trùng vùng định chọc dịch màng phổi bằng Povidon iodin.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Trải săng có lỗ.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Gây tê tại chỗ bằng Lidocaine 2%/2mL 01A (TDD) ở khoang liên sườn 8 đường nách sau bên (P).</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Chọc kim vị trí đã gây tê. Đâm kim với áp lực âm trong tay đến khi rút ra dịch.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Hút ra dịch màu đỏ, lượng dịch #1000mL.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg font-medium text-red-600 dark:text-red-400">Theo dõi sát sinh hiệu trước, trong và sau khi chọc dịch màng phổi.</span>
+                        </li>
+                    </ul>
+
+                    <!-- 4 Images -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="relative group bg-white dark:bg-slate-700 p-2 rounded-xl flex items-center justify-center border border-slate-200 dark:border-slate-600 shadow-sm overflow-hidden">
+                            <img src="dmp1.png" alt="Chọc dịch màng phổi 1" class="max-w-full h-auto max-h-[300px] object-contain rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/e2e8f0/64748b?text=dmp1.png';">
+                            <button onclick="copyImage(this.previousElementSibling.src, this)" class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-white/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 p-2 rounded-lg shadow-sm border border-slate-200 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none" title="Sao chép ảnh">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                            </button>
+                        </div>
+                        <div class="relative group bg-white dark:bg-slate-700 p-2 rounded-xl flex items-center justify-center border border-slate-200 dark:border-slate-600 shadow-sm overflow-hidden">
+                            <img src="dmp2.png" alt="Chọc dịch màng phổi 2" class="max-w-full h-auto max-h-[300px] object-contain rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/e2e8f0/64748b?text=dmp2.png';">
+                            <button onclick="copyImage(this.previousElementSibling.src, this)" class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-white/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 p-2 rounded-lg shadow-sm border border-slate-200 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none" title="Sao chép ảnh">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                            </button>
+                        </div>
+                        <div class="relative group bg-white dark:bg-slate-700 p-2 rounded-xl flex items-center justify-center border border-slate-200 dark:border-slate-600 shadow-sm overflow-hidden">
+                            <img src="dmp3.png" alt="Chọc dịch màng phổi 3" class="max-w-full h-auto max-h-[300px] object-contain rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/e2e8f0/64748b?text=dmp3.png';">
+                            <button onclick="copyImage(this.previousElementSibling.src, this)" class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-white/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 p-2 rounded-lg shadow-sm border border-slate-200 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none" title="Sao chép ảnh">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                            </button>
+                        </div>
+                        <div class="relative group bg-white dark:bg-slate-700 p-2 rounded-xl flex items-center justify-center border border-slate-200 dark:border-slate-600 shadow-sm overflow-hidden">
+                            <img src="dmp4.png" alt="Chọc dịch màng phổi 4" class="max-w-full h-auto max-h-[300px] object-contain rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/e2e8f0/64748b?text=dmp4.png';">
+                            <button onclick="copyImage(this.previousElementSibling.src, this)" class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-white/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 p-2 rounded-lg shadow-sm border border-slate-200 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none" title="Sao chép ảnh">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Content 2: Màng Bụng -->
+        <div id="bung" class="tabcontent">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden transition-colors duration-200">
+                <div class="bg-slate-50 dark:bg-slate-700/50 border-b border-slate-100 dark:border-slate-700 p-6 flex justify-between items-center">
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">
+                        Quy trình
+                    </h2>
+                    <button onclick="copyContent('text-bung', this)" class="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-600 dark:hover:bg-slate-700 transition-colors focus:outline-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                        <span>Copy</span>
+                    </button>
+                </div>
+                <div class="p-6 sm:p-8">
+                    <ul id="text-bung" class="space-y-4 mb-8">
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Bệnh nhân nằm ngửa, 2 chân co.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Sát trùng rộng vùng chọc kim bằng Povidone iodine.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Trải khăn lỗ.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Gây tê bằng Lidocain tại vị trí chọc kim ở điểm nối 1/3 ngoài và 2/3 trong đường nối từ rốn tới gai chậu trước bên T.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Chọc kim tại điểm gây tê, đâm kim với áp lực âm, vuông góc với thành bụng.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Hút ra 30mL dịch vàng trong, để để xét nghiệm sinh hoá, tế bào, vi sinh vật.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Khi hút dịch xong, rút kim, sát khuẩn vùng chọc kim và băng lại.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg font-medium text-red-600 dark:text-red-400">Theo dõi sát sinh hiệu trước, trong và sau thủ thuật.</span>
+                        </li>
+                    </ul>
+                    
+                    <!-- 1 Image -->
+                    <div class="relative group bg-white dark:bg-slate-700 p-2 rounded-xl flex items-center justify-center border border-slate-200 dark:border-slate-600 shadow-sm overflow-hidden mt-4">
+                        <img src="dmb.png" alt="Chọc dịch màng bụng" class="max-w-full h-auto max-h-[400px] object-contain rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/800x400/e2e8f0/64748b?text=dmb.png';">
+                        <button onclick="copyImage(this.previousElementSibling.src, this)" class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-white/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 p-2 rounded-lg shadow-sm border border-slate-200 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none" title="Sao chép ảnh">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Content 3: Đặt CVC -->
+        <div id="cvc" class="tabcontent">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden transition-colors duration-200">
+                <div class="bg-slate-50 dark:bg-slate-700/50 border-b border-slate-100 dark:border-slate-700 p-6 flex justify-between items-center">
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">
+                        Quy trình
+                    </h2>
+                    <button onclick="copyContent('text-cvc', this)" class="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-600 dark:hover:bg-slate-700 transition-colors focus:outline-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                        <span>Copy</span>
+                    </button>
+                </div>
+                <div class="p-6 sm:p-8">
+                    <ul id="text-cvc" class="space-y-4 mb-8">
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Bệnh nhân nằm ngửa. Sát trùng vị trí dự định đặt catheter TM trung tâm.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Gây tê tại vị trí đặt CVC bằng Lidocaine 2%/2mL 01A.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Chọc kim vị trí đã gây tê. Đâm kim với áp lực âm trong tay đến khi thấy rút ra máu.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Luồn guidewire, sau đó luồn catheter theo guidewire. Rút guidewire.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Cố định catheter TM dưới đòn.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Sát khuẩn và băng lại vị trí đặt catheter.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg font-medium text-red-600 dark:text-red-400">Theo dõi sát sinh hiệu trước, trong và sau thủ thuật.</span>
+                        </li>
+                    </ul>
+
+                    <!-- 2 Images -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="relative group bg-white dark:bg-slate-700 p-2 rounded-xl flex items-center justify-center border border-slate-200 dark:border-slate-600 shadow-sm overflow-hidden">
+                            <img src="cvc1.png" alt="Đặt CVC 1" class="max-w-full h-auto max-h-[300px] object-contain rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/e2e8f0/64748b?text=cvc1.png';">
+                            <button onclick="copyImage(this.previousElementSibling.src, this)" class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-white/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 p-2 rounded-lg shadow-sm border border-slate-200 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none" title="Sao chép ảnh">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                            </button>
+                        </div>
+                        <div class="relative group bg-white dark:bg-slate-700 p-2 rounded-xl flex items-center justify-center border border-slate-200 dark:border-slate-600 shadow-sm overflow-hidden">
+                            <img src="cvc2.png" alt="Đặt CVC 2" class="max-w-full h-auto max-h-[300px] object-contain rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/e2e8f0/64748b?text=cvc2.png';">
+                            <button onclick="copyImage(this.previousElementSibling.src, this)" class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-white/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 p-2 rounded-lg shadow-sm border border-slate-200 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none" title="Sao chép ảnh">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Content 4: Màng Tim -->
+        <div id="tim" class="tabcontent">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden transition-colors duration-200">
+                <div class="bg-slate-50 dark:bg-slate-700/50 border-b border-slate-100 dark:border-slate-700 p-6 flex justify-between items-center">
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">
+                        Quy trình
+                    </h2>
+                    <button onclick="copyContent('text-tim', this)" class="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-600 dark:hover:bg-slate-700 transition-colors focus:outline-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                        <span>Copy</span>
+                    </button>
+                </div>
+                <div class="p-6 sm:p-8">
+                    <ul id="text-tim" class="space-y-4 mb-8">
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Bệnh nhân nằm ngửa, đầu quay sang (T), thở oxy, monitoring theo dõi SpO2 và ECG.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Sát khuẩn vị trí chọc dẫn lưu.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Gây tê tại chỗ bằng Lidocaine 2%/2ml 01A.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg font-bold">Vị trí chọc dịch dưới mũi ức 1cm.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Khi kim qua thành bụng, hạ đốc kim để thân kim làm với thành bụng góc 30°, tiếp đó đẩy kim lên theo hướng hõm ức. Sau khi đã chọc qua màng tim, thấy dịch màu đỏ sậm chảy ra, tháo bơm tiêm ra khỏi đốc kim và luồn guidewire qua kim chọc vào khoang màng tim.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Rút kim chọc, lưu lại guidewire.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Dùng dao rạch da tại vị trí chọc, luồn catheter thông qua guidewire vào màng tim. Rút guidewire, lưu lại catheter. Hút ra 250mL dịch màng ngoài tim màu đỏ sậm.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Cố định và băng gạc vô trùng.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg">Lấy 30mL dịch làm xét nghiệm sinh hoá, tế bào học và dẫn lưu ra thêm 500mL dịch đỏ sậm.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg font-medium">-</span>
+                            <span class="text-lg font-medium text-red-600 dark:text-red-400">Theo dõi sát sinh hiệu bệnh nhân trước, trong, và sau thủ thuật.</span>
+                        </li>
+                    </ul>
+
+                    <!-- 1 Image -->
+                    <div class="relative group bg-white dark:bg-slate-700 p-2 rounded-xl flex items-center justify-center border border-slate-200 dark:border-slate-600 shadow-sm overflow-hidden mt-4">
+                        <img src="dmt.png" alt="Chọc dịch màng tim" class="max-w-full h-auto max-h-[400px] object-contain rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/800x400/e2e8f0/64748b?text=dmt.png';">
+                        <button onclick="copyImage(this.previousElementSibling.src, this)" class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-white/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 p-2 rounded-lg shadow-sm border border-slate-200 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none" title="Sao chép ảnh">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Tab functionality, Dark Mode, and Copy Features -->
+    <script>
+        // Tab function
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+
+            tabcontent = document.getElementsByClassName("tabcontent");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+
+        // Dark mode toggle function
+        function toggleDarkMode() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Check local storage or system preference on load
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        // Function to copy text content
+        async function copyContent(elementId, btn) {
+            const listElement = document.getElementById(elementId);
+            if (!listElement) return;
+            
+            // Extract text from list items and format with newlines
+            let textToCopy = '';
+            const items = listElement.querySelectorAll('li');
+            items.forEach(item => {
+                // remove extra spaces/newlines that might come from DOM formatting
+                textToCopy += item.innerText.trim().replace(/\n+/g, ' ') + '\n';
+            });
+
+            try {
+                // Modern Async Clipboard API
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(textToCopy);
+                    showSuccessFeedback(btn, '<span>Đã Copy</span>');
+                } else {
+                    // Fallback for older browsers or insecure contexts
+                    const textArea = document.createElement("textarea");
+                    textArea.value = textToCopy;
+                    // Move textarea out of viewport so it's invisible
+                    textArea.style.position = "absolute";
+                    textArea.style.left = "-999999px";
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    textArea.remove();
+                    showSuccessFeedback(btn, '<span>Đã Copy</span>');
+                }
+            } catch (err) {
+                console.error('Lỗi khi copy text: ', err);
+                alert("Không thể sao chép văn bản.");
+            }
+        }
+
+        // Function to copy image
+        async function copyImage(imgSrc, btn) {
+            try {
+                // Fetch the image as a blob
+                const response = await fetch(imgSrc);
+                const blob = await response.blob();
+                
+                // Use Clipboard API to write image data
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.write([
+                        new ClipboardItem({
+                            [blob.type]: blob
+                        })
+                    ]);
+                    showSuccessFeedback(btn, '', true);
+                } else {
+                    alert("Trình duyệt không hỗ trợ copy ảnh trực tiếp, hoặc trang web chưa được bảo mật (HTTPS).");
+                }
+            } catch (err) {
+                console.error('Lỗi khi copy ảnh: ', err);
+                alert("Không thể sao chép ảnh (Có thể do lỗi chính sách CORS bảo mật của trình duyệt khi mở trực tiếp file). Tính năng này sẽ hoạt động ổn định khi deploy lên Github Pages.");
+            }
+        }
+
+        // Visual feedback for successful copy
+        function showSuccessFeedback(btn, successTextHTML, isIconOnly = false) {
+            const originalHTML = btn.innerHTML;
+            const successIcon = `<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>`;
+            const successIconLarge = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>`;
+            
+            if (isIconOnly) {
+                btn.innerHTML = successIconLarge;
+            } else {
+                btn.innerHTML = successIcon + successTextHTML;
+                btn.classList.add('text-green-600', 'border-green-300', 'bg-green-50', 'dark:text-green-400', 'dark:border-green-700', 'dark:bg-green-900/30');
+            }
+           
+            // Reset button after 2 seconds
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+                if (!isIconOnly) {
+                    btn.classList.remove('text-green-600', 'border-green-300', 'bg-green-50', 'dark:text-green-400', 'dark:border-green-700', 'dark:bg-green-900/30');
+                }
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
